@@ -1447,3 +1447,7 @@ body {
     transition-duration: .01ms !important;
   }
 }
+
+/* Keep three general enquiry lines compact in the existing hero card. */
+.codex-contact-links--hero{display:flex;flex-direction:column;align-items:flex-start;gap:2px;}
+.codex-contact-links--hero .text-6{font-size:clamp(14px,2vw,18px);line-height:1.2;}
