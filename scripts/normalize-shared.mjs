@@ -10,7 +10,8 @@
 
 import { readFile, writeFile } from 'node:fs/promises';
 import { readdirSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
+import { applyContactDetails } from './lib/contact-details.mjs';
 import { ROOT } from './lib/site.mjs';
 
 const PRIMARY_PHONE_DISPLAY = '+91 9924788225';
@@ -74,7 +75,8 @@ function normalize(html) {
 let changed = 0;
 for (const file of findHtml()) {
   const before = await readFile(file, 'utf8');
-  const after = normalize(before);
+  const route = '/' + relative(ROOT, file).replaceAll('\\', '/').replace(/(?:^|\/)index\.html$/, '');
+  const after = applyContactDetails(normalize(before), route);
   if (after !== before) {
     await writeFile(file, after);
     changed++;

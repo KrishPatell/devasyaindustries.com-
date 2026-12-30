@@ -5,6 +5,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { ROOT } from './lib/site.mjs';
+import { applyContactDetails } from './lib/contact-details.mjs';
 
 const specs = JSON.parse(await readFile(join(ROOT, 'data', 'product-specs.json'), 'utf8'));
 const chemistryData = JSON.parse(await readFile(join(ROOT, 'data', 'chemical-composition.json'), 'utf8'));
@@ -449,6 +450,7 @@ for (const file of findHtml()) {
   after = normalizeBrochureLinks(after);
   if (route === '/') after = updateHome(after);
   if (specs[route]) after = cleanupProductPage(after, specs[route], route);
+  after = applyContactDetails(after, route);
   if (after !== before) {
     await writeFile(file, after);
     changed++;
